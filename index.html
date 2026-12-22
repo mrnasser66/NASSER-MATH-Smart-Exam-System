@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102b50">
+<meta name="description" content="NASSER MATH Smart Exam System - نظام إنشاء الامتحانات والتصحيح">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="NASSER MATH">
+<title>NASSER MATH | Smart Exam System</title>
+<style>
+:root{--navy:#102b50;--blue:#2367b1;--cyan:#35b8c8;--bg:#f3f6fb;--ink:#17263b;--muted:#718096;--line:#e3eaf2;--white:#fff;--green:#17845d;--orange:#d58b25;--red:#c84b55}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}.app{display:flex;min-height:100vh}.sidebar{width:250px;background:linear-gradient(165deg,#102b50,#173f70);color:white;padding:22px 16px;position:fixed;right:0;top:0;bottom:0;overflow:auto;z-index:5}.brand{padding:8px 10px 25px;border-bottom:1px solid #ffffff25}.brand b{font-size:25px;letter-spacing:.4px}.brand small{display:block;color:#b8d5ed;margin-top:6px;font-size:11px;letter-spacing:1.5px}.nav{margin-top:20px;display:grid;gap:7px}.nav button{background:transparent;color:#dce9f6;text-align:right;padding:12px 13px;border-radius:10px;font-size:14px}.nav button.active,.nav button:hover{background:#ffffff20;color:white}.nav span{display:inline-block;width:27px}.side-note{font-size:11px;color:#b8cbe0;line-height:1.8;margin:30px 10px}.main{margin-right:250px;width:calc(100% - 250px);padding:26px 30px 60px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:25px;gap:15px}.eyebrow{font-size:12px;color:var(--muted)}h1{font-size:25px;margin:5px 0 0}.user{background:white;border:1px solid var(--line);padding:9px 13px;border-radius:12px;font-size:13px}.view{display:none}.view.active{display:block}.hero{background:linear-gradient(110deg,#163e70,#2367b1 65%,#35aebe);border-radius:18px;color:white;padding:25px 27px;display:flex;justify-content:space-between;align-items:center;gap:20px;box-shadow:0 12px 25px #1e548522}.hero h2{margin:0 0 9px;font-size:23px}.hero p{margin:0;color:#e1efff;font-size:13px;line-height:1.8}.hero-mark{font-size:48px;opacity:.9}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}.stat,.panel,.card{background:white;border:1px solid var(--line);border-radius:15px;padding:18px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:27px;margin:10px 0 3px}.stat em{font-style:normal;font-size:11px;color:var(--green)}.section-head{display:flex;justify-content:space-between;align-items:center;margin:26px 0 13px;gap:10px}.section-head h3{margin:0;font-size:17px}.muted{color:var(--muted);font-size:12px}.grid2{display:grid;grid-template-columns:1.2fr .8fr;gap:15px}.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.quick button{background:#f5f8fc;border:1px solid var(--line);padding:15px;border-radius:12px;text-align:right;color:var(--ink)}.quick b{display:block;margin-bottom:5px}.btn{background:var(--blue);color:white;padding:10px 15px;border-radius:9px;font-size:13px}.btn.secondary{background:#edf3fa;color:#24588d}.btn.dark{background:var(--navy)}.btn.danger{background:#fff0f1;color:var(--red)}.btn:disabled{opacity:.5;cursor:not-allowed}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.field{display:grid;gap:6px;margin-bottom:13px;flex:1;min-width:160px}.field label{font-size:12px;color:#53657b}.field input,.field textarea,.field select{width:100%;border:1px solid #d9e2ed;border-radius:9px;padding:11px;background:white;color:var(--ink);outline:none}.field textarea{min-height:110px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:#5793cf;box-shadow:0 0 0 3px #2367b115}.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px;background:white}table{width:100%;border-collapse:collapse;min-width:560px}th,td{text-align:right;padding:12px 14px;border-bottom:1px solid var(--line);font-size:13px}th{background:#f7f9fc;color:#65758a;font-weight:600}tr:last-child td{border-bottom:0}.tag{display:inline-block;padding:4px 8px;border-radius:20px;background:#eaf5f1;color:var(--green);font-size:11px}.tag.warn{background:#fff5e6;color:#a86a12}.empty{padding:30px;text-align:center;color:var(--muted);font-size:13px}.question{border:1px solid var(--line);padding:15px;border-radius:12px;margin:12px 0}.option{display:block;padding:8px 0;font-size:13px}.option input{margin-left:7px}.notice{padding:12px 14px;border-radius:10px;background:#eef6ff;color:#315d88;font-size:12px;line-height:1.8;margin:12px 0}.notice.warn{background:#fff7e9;color:#8b641e}.resultbox{background:#f3f8ff;border:1px solid #dceafb;border-radius:12px;padding:17px;margin-top:14px}.resultbox strong{font-size:25px;color:var(--blue)}.camera-preview{width:100%;max-height:330px;object-fit:contain;background:#101820;border-radius:12px;margin-top:12px}.scan-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.scan-canvas{width:100%;max-height:420px;object-fit:contain;background:#eef2f7;border:1px solid var(--line);border-radius:12px;margin-top:10px;display:none}.scan-pill{display:inline-block;padding:6px 10px;border-radius:20px;background:#eaf5f1;color:#176c50;font-size:12px}@media(max-width:650px){.camera-preview{max-height:250px}.scan-tools .btn{flex:1;min-width:140px}}.footer{text-align:center;color:#93a1b2;font-size:11px;margin-top:35px}.mobile-menu{display:none}
+@media(max-width:900px){.sidebar{width:215px}.main{margin-right:215px;width:calc(100% - 215px);padding:22px 18px}.stats{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}
+@media(max-width:650px){.sidebar{transform:translateX(100%);width:260px;transition:.2s}.sidebar.open{transform:translateX(0)}.main{margin:0;width:100%;padding:17px 13px 45px}.mobile-menu{display:inline-block;background:white;border:1px solid var(--line);padding:9px 11px;border-radius:9px}.top{justify-content:flex-start}.top .user{margin-right:auto}.hero{padding:20px}.hero-mark{display:none}.hero h2{font-size:20px}.stats{gap:9px}.stat{padding:13px}.stat strong{font-size:23px}.formgrid{grid-template-columns:1fr}.quick{grid-template-columns:1fr 1fr}h1{font-size:21px}}
+</style></head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+ <div class="brand"><b>NASSER MATH</b><small>SMART EXAMINATION SYSTEM</small></div>
+ <nav class="nav">
+  <button class="active" data-view="home"><span>⌂</span>لوحة التحكم</button>
+  <button data-view="materials"><span>▤</span>المادة العلمية</button>
+  <button data-view="exams"><span>▣</span>إنشاء الامتحانات</button>
+  <button data-view="students"><span>♙</span>إدارة الطلاب</button>
+  <button data-view="grading"><span>◉</span>التصحيح بالكاميرا</button>
+  <button data-view="results"><span>▥</span>النتائج والتقارير</button>
+  <button data-view="settings"><span>⚙</span>الإعدادات</button>
+ </nav>
+ <div class="side-note">إصدار تجريبي أولي<br>بياناتك محفوظة محليًا على هذا الجهاز.</div>
+</aside>
+<main class="main">
+ <header class="top"><button class="mobile-menu" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button><div><div class="eyebrow">نظام إدارة الامتحانات والتصحيح</div><h1 id="pageTitle">لوحة التحكم</h1></div><div class="user">👨‍🏫 المدرس: <b id="teacherLabel">مستر ناصر</b></div></header>
+ <section class="view active" id="home">
+  <div class="hero"><div><h2>مرحبًا بك في NASSER MATH</h2><p>من المادة العلمية إلى الامتحان والتصحيح والتقرير النهائي — في مكان واحد.<br>ابدأ بإضافة محتواك العلمي ثم أنشئ أول امتحان.</p><div class="row" style="margin-top:16px"><button class="btn" onclick="show('materials')">إضافة مادة علمية</button><button class="btn secondary" onclick="show('exams')">إنشاء امتحان</button></div></div><div class="hero-mark">∑</div></div>
+  <div class="stats"><div class="stat"><small>المواد العلمية</small><strong id="countMaterials">٠</strong><em>ملفات ومحتويات محفوظة</em></div><div class="stat"><small>الامتحانات</small><strong id="countExams">٠</strong><em>نماذج تم إعدادها</em></div><div class="stat"><small>الطلاب</small><strong id="countStudents">٠</strong><em>في قاعدة البيانات</em></div><div class="stat"><small>نتائج مسجلة</small><strong id="countResults">٠</strong><em>عمليات تصحيح</em></div></div>
+  <div class="grid2"><div class="panel"><div class="section-head"><h3>ابدأ سريعًا</h3><span class="muted">الخطوات الأساسية</span></div><div class="quick"><button onclick="show('materials')"><b>＋ أضف المادة العلمية</b><span class="muted">اكتب أو ارفع المحتوى</span></button><button onclick="show('exams')"><b>▣ أنشئ امتحانًا</b><span class="muted">حدد الأسئلة والدرجات</span></button><button onclick="show('students')"><b>♙ أضف الطلاب</b><span class="muted">سجل بيانات الفصل</span></button><button onclick="show('grading')"><b>◉ صحح ورقة</b><span class="muted">صوّر أو ارفع الإجابة</span></button></div></div><div class="panel"><h3 style="margin-top:0">مسار العمل</h3><p class="muted" style="line-height:2">١. أدخل الدرس أو ارفع ملفه.<br>٢. أنشئ الامتحان وحدد نموذج الإجابة.<br>٣. سجل الطلاب ووزع ورقة الإجابة.<br>٤. صحح الاختيار من متعدد آليًا، وراجع المقالي.<br>٥. اعتمد النتيجة وشارك التقرير.</p></div></div>
+ </section>
+ <section class="view" id="materials">
+  <div class="section-head"><h3>المادة العلمية</h3><span class="muted">إضافة النصوص والملفات والصور</span></div>
+  <div class="panel"><div class="formgrid"><div class="field"><label>اسم المادة / الدرس</label><input id="matName" placeholder="مثال: الهندسة — التشابه"></div><div class="field"><label>الصف الدراسي</label><input id="matGrade" placeholder="مثال: الأول الثانوي"></div></div><div class="field"><label>المحتوى العلمي أو الملخص</label><textarea id="matContent" placeholder="اكتب التعريفات والقوانين والأفكار الأساسية هنا..."></textarea></div><div class="row"><label class="btn secondary">رفع ملف PDF / Word / صورة <input id="matFile" type="file" accept=".pdf,.doc,.docx,.txt,image/*" hidden></label><span class="muted" id="fileName">لم يتم اختيار ملف</span><button class="btn" onclick="addMaterial()">حفظ المادة</button></div><div class="notice">النسخة الأولية تحفظ النص واسم الملف محليًا. استخراج النص من PDF/Word وتوليد الأسئلة بالذكاء الاصطناعي يحتاج ربط خدمة معالجة آمنة في المرحلة التالية.</div></div>
+  <div class="section-head"><h3>المواد المحفوظة</h3></div><div id="materialsList" class="tablewrap"></div>
+ </section>
+ <section class="view" id="exams">
+  <div class="section-head"><h3>منشئ الامتحانات</h3><span class="muted">اختيار من متعدد وأسئلة مقالية</span></div>
+  <div class="panel"><div class="formgrid"><div class="field"><label>عنوان الامتحان</label><input id="examName" placeholder="امتحان الوحدة الأولى"></div><div class="field"><label>المادة / الدرس</label><select id="examMaterial"></select></div><div class="field"><label>الصف</label><input id="examGrade" placeholder="الصف الدراسي"></div><div class="field"><label>الزمن بالدقائق</label><input id="examTime" type="number" min="1" value="٤٥"></div></div><div class="notice">أضف الأسئلة يدويًا الآن. يمكن ربط مولّد الأسئلة بالمادة العلمية لاحقًا بعد إعداد مفتاح الذكاء الاصطناعي.</div><div class="section-head"><h3>إضافة سؤال اختيار من متعدد</h3></div><div class="field"><label>نص السؤال</label><input id="qText" placeholder="اكتب السؤال"></div><div class="formgrid"><div class="field"><label>الاختيار أ</label><input id="optA"></div><div class="field"><label>الاختيار ب</label><input id="optB"></div><div class="field"><label>الاختيار ج</label><input id="optC"></div><div class="field"><label>الاختيار د</label><input id="optD"></div></div><div class="row"><div class="field" style="max-width:180px"><label>الإجابة الصحيحة</label><select id="qAnswer"><option value="0">أ</option><option value="1">ب</option><option value="2">ج</option><option value="3">د</option></select></div><div class="field" style="max-width:180px"><label>درجة السؤال</label><input id="qMark" type="number" min="1" value="١"></div><button class="btn" onclick="addQuestion()">＋ إضافة السؤال</button></div><div id="questionDrafts"></div><div class="section-head"><h3>إضافة سؤال مقالي</h3></div><div class="field"><label>نص السؤال</label><input id="essayText" placeholder="اكتب السؤال المقالي"></div><div class="formgrid"><div class="field"><label>نموذج الإجابة / عناصر التصحيح</label><textarea id="essayKey" placeholder="اكتب العناصر المطلوبة في الإجابة"></textarea></div><div class="field"><label>الدرجة</label><input id="essayMark" type="number" min="1" value="٥"></div></div><button class="btn secondary" onclick="addEssay()">＋ إضافة السؤال المقالي</button><div id="essayDrafts"></div><div class="row" style="margin-top:18px"><button class="btn" onclick="saveExam()">حفظ الامتحان</button><button class="btn secondary" onclick="printExam()">طباعة مسودة الامتحان</button></div></div>
+  <div class="section-head"><h3>الامتحانات المحفوظة</h3></div><div id="examsList" class="tablewrap"></div>
+ </section>
+ <section class="view" id="students">
+  <div class="section-head"><h3>إدارة الطلاب</h3><span class="muted">بيانات الطالب ووسيلة التواصل</span></div><div class="panel"><div class="formgrid"><div class="field"><label>اسم الطالب</label><input id="studentName" placeholder="الاسم رباعي"></div><div class="field"><label>رقم ولي الأمر / واتساب</label><input id="studentPhone" placeholder="مثال: 2010xxxxxxxx" inputmode="tel"></div><div class="field"><label>الصف / المجموعة</label><input id="studentGroup" placeholder="الأول الثانوي — مجموعة أ"></div><div class="field"><label>كود الطالب</label><input id="studentCode" placeholder="اتركه فارغًا للتوليد التلقائي"></div></div><button class="btn" onclick="addStudent()">حفظ الطالب</button></div><div class="section-head"><h3>قائمة الطلاب</h3></div><div id="studentsList" class="tablewrap"></div>
+ </section>
+ <section class="view" id="grading">
+  <div class="section-head"><h3>التصحيح بالكاميرا</h3><span class="muted">تصوير ورقة الإجابة أو رفع صورتها</span></div><div class="panel"><div class="formgrid"><div class="field"><label>الامتحان</label><select id="gradeExam"></select></div><div class="field"><label>الطالب</label><select id="gradeStudent"></select></div></div><div class="row" style="margin:10px 0"><button class="btn secondary" onclick="printOMRSheet()">طباعة ورقة الإجابة المخصصة</button><button class="btn" onclick="startCamera()">تشغيل الكاميرا</button><button class="btn secondary" onclick="captureCamera()">التقاط الصورة</button><button class="btn danger" onclick="stopCamera()">إيقاف الكاميرا</button></div>
+  <video id="cameraVideo" class="camera-preview" autoplay playsinline style="display:none"></video>
+  <div class="field"><label>أو ارفع صورة ورقة الإجابة</label><input type="file" id="answerPhoto" accept="image/*" capture="environment"></div>
+  <img id="photoPreview" class="camera-preview" style="display:none">
+  <div class="notice">لأفضل قراءة: اطبع ورقة الإجابة من الزر أعلاه، ضعها على سطح مستوٍ، وصوّر الورقة كاملة من أعلى مع إضاءة جيدة، دون قص الحواف أو ميل الكاميرا.</div>
+  <div class="scan-tools"><button class="btn" onclick="scanOMR()">تصحيح المنظور وقراءة الإجابات</button><button class="btn secondary" onclick="resetScan()">إعادة ضبط الصورة</button><span id="scanStatus" class="muted">التقط الورقة كاملة من أعلى وبإضاءة جيدة.</span></div><canvas id="scanCanvas" class="scan-canvas"></canvas><div class="notice">النسخة التجريبية تحاول اكتشاف إطار الورقة تلقائيًا ثم تسويتها إلى مقاس موحد قبل قراءة الدوائر. إذا كانت الورقة مقصوصة أو الإضاءة ضعيفة فقد تحتاج إلى إعادة التصوير. راجع كل اختيار قبل حفظ الدرجة.</div><div class="section-head"><h3>إدخال إجابات الاختيار من متعدد</h3></div><div id="mcqAnswerArea" class="empty">اختر امتحانًا لعرض الأسئلة.</div><div class="section-head"><h3>تقييم الأسئلة المقالية</h3></div><div id="essayGradeArea" class="empty">اختر امتحانًا لعرض الأسئلة المقالية.</div><button class="btn" onclick="gradeAndSave()">تصحيح وحفظ النتيجة</button><div id="gradeOutput"></div></div>
+ </section>
+ <section class="view" id="results">
+  <div class="section-head"><h3>النتائج والتقارير</h3><button class="btn secondary" onclick="exportResults()">تصدير CSV</button></div><div id="resultsList" class="tablewrap"></div><div class="notice">يمكن فتح محادثة واتساب برسالة النتيجة بعد اعتمادها. الإرسال التلقائي دون تدخل المدرس يتطلب WhatsApp Business Platform وربطًا رسميًا وموافقة المستلم.</div>
+ </section>
+ <section class="view" id="settings">
+  <div class="section-head"><h3>إعدادات النظام</h3></div><div class="panel"><div class="field"><label>اسم المدرس الظاهر في التقارير</label><input id="teacherName" value="مستر ناصر"></div><div class="field"><label>رقم واتساب المدرس بصيغة دولية</label><input id="teacherPhone" placeholder="مثال: 2010xxxxxxxx"></div><div class="field"><label>اسم المركز / السنتر</label><input id="centerName" placeholder="سنتر مستر ناصر"></div><button class="btn" onclick="saveSettings()">حفظ الإعدادات</button><div class="notice">لا تضع مفاتيح API أو كلمات مرور في هذه الصفحة. ستتم إدارة مفاتيح الخدمات من خادم آمن عند تجهيز النسخة المتصلة بالإنترنت.</div></div>
+ </section>
+ <div class="footer">NASSER MATH © 2026 — Smart Exam System · نسخة تجريبية محلية</div>
+</main></div>
+<script>
+const $=id=>document.getElementById(id);
+const read=k=>JSON.parse(localStorage.getItem('nm_'+k)||'[]');
+const write=(k,v)=>localStorage.setItem('nm_'+k,JSON.stringify(v));
+let draftMCQ=[],draftEssay=[];
+const titles={home:'لوحة التحكم',materials:'المادة العلمية',exams:'إنشاء الامتحانات',students:'إدارة الطلاب',grading:'التصحيح بالكاميرا',results:'النتائج والتقارير',settings:'الإعدادات'};
+function show(id){if(id!=='grading')stopCamera();document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.view===id));$('pageTitle').textContent=titles[id];$('sidebar').classList.remove('open');refresh()}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.view)));
+$('matFile').addEventListener('change',e=>$('fileName').textContent=e.target.files[0]?.name||'لم يتم اختيار ملف');
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function addMaterial(){let name=$('matName').value.trim();if(!name)return alert('اكتب اسم المادة أو الدرس أولًا');let f=$('matFile').files[0];let a=read('materials');a.push({id:Date.now(),name,grade:$('matGrade').value,content:$('matContent').value,file:f?.name||'',date:new Date().toLocaleDateString('ar-EG')});write('materials',a);$('matName').value=$('matGrade').value=$('matContent').value='';$('matFile').value='';$('fileName').textContent='لم يتم اختيار ملف';refresh();alert('تم حفظ بيانات المادة على هذا الجهاز.')}
+function addQuestion(){let text=$('qText').value.trim(),opts=['optA','optB','optC','optD'].map(x=>$(x).value.trim());if(!text||opts.some(x=>!x))return alert('أكمل نص السؤال والاختيارات الأربعة');draftMCQ.push({text,opts,answer:+$('qAnswer').value,mark:Math.max(1,+$('qMark').value||1)});$('qText').value='';['optA','optB','optC','optD'].forEach(x=>$(x).value='');renderDrafts()}
+function addEssay(){let text=$('essayText').value.trim();if(!text)return alert('اكتب السؤال المقالي');draftEssay.push({text,key:$('essayKey').value,mark:Math.max(1,+$('essayMark').value||1)});$('essayText').value=$('essayKey').value='';renderDrafts()}
+function renderDrafts(){$('questionDrafts').innerHTML=draftMCQ.map((q,i)=>`<div class="question"><b>اختيار من متعدد ${i+1} — ${q.mark} درجة</b><p>${esc(q.text)}</p><span class="muted">الإجابة الصحيحة: ${'أبجد'[q.answer]}</span> <button class="btn danger" onclick="draftMCQ.splice(${i},1);renderDrafts()">حذف</button></div>`).join('');$('essayDrafts').innerHTML=draftEssay.map((q,i)=>`<div class="question"><b>مقالي ${i+1} — ${q.mark} درجات</b><p>${esc(q.text)}</p><button class="btn danger" onclick="draftEssay.splice(${i},1);renderDrafts()">حذف</button></div>`).join('')}
+function saveExam(){let name=$('examName').value.trim();if(!name)return alert('اكتب عنوان الامتحان');if(!draftMCQ.length&&!draftEssay.length)return alert('أضف سؤالًا واحدًا على الأقل');let a=read('exams');a.push({id:Date.now(),name,material:$('examMaterial').value,grade:$('examGrade').value,time:$('examTime').value,mcq:draftMCQ,essay:draftEssay,date:new Date().toLocaleDateString('ar-EG')});write('exams',a);draftMCQ=[];draftEssay=[];renderDrafts();$('examName').value=$('examGrade').value='';refresh();alert('تم حفظ الامتحان.')}
+function addStudent(){let name=$('studentName').value.trim();if(!name)return alert('اكتب اسم الطالب');let a=read('students');a.push({id:Date.now(),name,phone:$('studentPhone').value.trim(),group:$('studentGroup').value,code:$('studentCode').value.trim()||'NM-'+String(a.length+1).padStart(4,'0')});write('students',a);['studentName','studentPhone','studentGroup','studentCode'].forEach(x=>$(x).value='');refresh()}
+function table(headers,rows){return rows.length?`<table><thead><tr>${headers.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>`:`<div class="empty">لا توجد بيانات حتى الآن.</div>`}
+function renderLists(){
+ let mats=read('materials'),exams=read('exams'),students=read('students'),results=read('results');
+ $('materialsList').innerHTML=table(['المادة / الدرس','الصف','الملف','تاريخ الإضافة'],mats.map(m=>`<tr><td>${esc(m.name)}</td><td>${esc(m.grade)}</td><td>${esc(m.file||'نص مكتوب')}</td><td>${esc(m.date)}</td></tr>`));
+ $('examsList').innerHTML=table(['الامتحان','الصف','عدد الأسئلة','الدرجة الكلية'],exams.map(e=>`<tr><td>${esc(e.name)}</td><td>${esc(e.grade)}</td><td>${e.mcq.length+e.essay.length}</td><td>${totalMarks(e)}</td></tr>`));
+ $('studentsList').innerHTML=table(['كود الطالب','اسم الطالب','المجموعة','رقم التواصل'],students.map(s=>`<tr><td>${esc(s.code)}</td><td>${esc(s.name)}</td><td>${esc(s.group)}</td><td>${esc(s.phone)}</td></tr>`));
+ $('resultsList').innerHTML=table(['التاريخ','الطالب','الامتحان','الدرجة','النسبة','مشاركة'],results.map(r=>`<tr><td>${esc(r.date)}</td><td>${esc(r.studentName)}</td><td>${esc(r.examName)}</td><td>${r.score} / ${r.total}</td><td>${r.total?Math.round(r.score/r.total*100):0}%</td><td><button class="btn secondary" onclick="shareResult(${r.id})">واتساب</button></td></tr>`));
+ $('countMaterials').textContent=mats.length.toLocaleString('ar-EG');$('countExams').textContent=exams.length.toLocaleString('ar-EG');$('countStudents').textContent=students.length.toLocaleString('ar-EG');$('countResults').textContent=results.length.toLocaleString('ar-EG');
+}
+function totalMarks(e){return [...e.mcq,...e.essay].reduce((s,q)=>s+q.mark,0)}
+function fillSelect(id,arr,placeholder,label){let el=$(id),old=el.value;el.innerHTML=`<option value="">${placeholder}</option>`+arr.map(x=>`<option value="${x.id}">${esc(label(x))}</option>`).join('');if(arr.some(x=>String(x.id)===old))el.value=old}
+function updateSelects(){fillSelect('examMaterial',read('materials'),'بدون ربط بمادة',m=>m.name);fillSelect('gradeExam',read('exams'),'اختر الامتحان',e=>e.name);fillSelect('gradeStudent',read('students'),'اختر الطالب',s=>s.name)}
+$('gradeExam').addEventListener('change',renderGradeForm);
+function renderGradeForm(){let e=read('exams').find(x=>String(x.id)===$('gradeExam').value);if(!e){$('mcqAnswerArea').innerHTML='اختر امتحانًا لعرض الأسئلة.';$('essayGradeArea').innerHTML='اختر امتحانًا لعرض الأسئلة المقالية.';return}
+ $('mcqAnswerArea').innerHTML=e.mcq.length?e.mcq.map((q,i)=>`<div class="question"><b>${i+1}. ${esc(q.text)} <span class="muted">(${q.mark} درجة)</span></b><div class="row">${q.opts.map((o,j)=>`<label class="option"><input type="radio" name="ans${i}" value="${j}">${'أبجد'[j]} — ${esc(o)}</label>`).join('')}</div></div>`).join(''):'<div class="empty">لا توجد أسئلة اختيار من متعدد.</div>';
+ $('essayGradeArea').innerHTML=e.essay.length?e.essay.map((q,i)=>`<div class="question"><b>${i+1}. ${esc(q.text)} — ${q.mark} درجات</b><div class="field"><label>درجة الطالب (من ${q.mark})</label><input type="number" id="essayScore${i}" min="0" max="${q.mark}" value="0"></div><details><summary class="muted">عرض نموذج الإجابة</summary><p>${esc(q.key)}</p></details></div>`).join(''):'<div class="empty">لا توجد أسئلة مقالية.</div>'}
+
+let cameraStream=null,scannedAnswers={};
+async function startCamera(){
+ try{
+  cameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
+  $('cameraVideo').srcObject=cameraStream;$('cameraVideo').style.display='block';$('photoPreview').style.display='none';
+  $('scanStatus').textContent='الكاميرا تعمل. اجعل الورقة كاملة داخل الإطار.';
+ }catch(e){alert('تعذر تشغيل الكاميرا. اسمح للمتصفح باستخدام الكاميرا أو افتح الصفحة عبر اتصال HTTPS، أو ارفع صورة للورقة.');}
+}
+function stopCamera(){if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null;}$('cameraVideo').style.display='none'}
+function captureCamera(){
+ const v=$('cameraVideo');if(!cameraStream||!v.videoWidth)return alert('شغّل الكاميرا أولًا');
+ const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);
+ c.toBlob(blob=>{const file=new File([blob],'answer-sheet.jpg',{type:'image/jpeg'});const dt=new DataTransfer();dt.items.add(file);$('answerPhoto').files=dt.files;$('photoPreview').src=URL.createObjectURL(blob);$('photoPreview').style.display='block';$('scanStatus').textContent='تم التقاط الصورة. اضغط قراءة الإجابات.';stopCamera();},'image/jpeg',.92);
+}
+function printOMRSheet(){
+ const e=read('exams').find(x=>String(x.id)===$('gradeExam').value);if(!e)return alert('اختر الامتحان أولًا');
+ if(!e.mcq.length)return alert('هذا الامتحان لا يحتوي على أسئلة اختيار من متعدد');
+ if(e.mcq.length>30)return alert('النسخة التجريبية تدعم حتى ٣٠ سؤال اختيار من متعدد في ورقة واحدة.');
+ const rows=e.mcq.map((q,i)=>`<div class="qrow" style="top:${285+i*34}px"><b>${i+1}</b>${[0,1,2,3].map((j)=>`<span class="bubble b${j}">${'أبجد'[j]}<i></i></span>`).join('')}</div>`).join('');
+ const w=window.open('','_blank');if(!w)return alert('اسمح بفتح النوافذ المنبثقة لطباعة الورقة.');
+ w.document.write(`<!doctype html><html dir="rtl" lang="ar"><meta charset="utf-8"><title>ورقة إجابة NASSER MATH</title><style>
+ @page{size:A4 portrait;margin:0}*{box-sizing:border-box}html,body{margin:0;padding:0;width:210mm;height:297mm}
+ body{font-family:Tahoma,Arial;color:#111;background:#fff}.sheet{position:relative;width:210mm;height:297mm;padding:12mm;overflow:hidden;border:1px solid #777}
+ .head{text-align:center;border-bottom:2px solid #173f70;padding:0 0 7px}.head h2{margin:0 0 5px;color:#173f70;font-size:20px}.head b{font-size:14px}
+ .meta{display:flex;gap:25px;margin:14px 0;font-size:13px}.line{border-bottom:1px solid #333;display:inline-block;min-width:145px;height:20px}
+ .hint{font-size:10px;background:#f1f4f8;padding:7px;margin-bottom:0}
+ .marker{position:absolute;width:13px;height:13px;background:#111}.tl{top:7mm;left:7mm}.tr{top:7mm;right:7mm}.bl{bottom:7mm;left:7mm}.br{bottom:7mm;right:7mm}
+ .qrow{position:absolute;left:12mm;width:186mm;height:29px;display:block;border-bottom:1px solid #e5e5e5;font-size:12px}
+ .qrow>b{position:absolute;right:4px;top:6px;width:30px;text-align:center}
+ .bubble{position:absolute;top:4px;width:52px;text-align:center;font-size:11px;display:flex;align-items:center;justify-content:center;gap:5px;flex-direction:row}
+ .bubble i{width:17px;height:17px;border:1.6px solid #111;border-radius:50%;display:inline-block}
+ .b0{left:104mm}.b1{left:82mm}.b2{left:60mm}.b3{left:38mm}
+ .foot{position:absolute;bottom:13mm;left:12mm;right:12mm;font-size:9px;text-align:center;color:#555}
+ @media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style><body><div class="sheet">
+ <i class="marker tl"></i><i class="marker tr"></i><i class="marker bl"></i><i class="marker br"></i>
+ <div class="head"><h2>NASSER MATH</h2><b>${esc(e.name)} — ورقة إجابة</b></div>
+ <div class="meta"><span>اسم الطالب: <i class="line"></i></span><span>كود الطالب: <i class="line"></i></span></div>
+ <div class="hint">ظلّل دائرة واحدة فقط لكل سؤال. استخدم قلمًا أزرق أو أسود، وصوّر الورقة كاملة من أعلى دون قص العلامات السوداء الأربع.</div>
+ ${rows}<div class="foot">NASSER MATH · ورقة إجابة للتصحيح الإلكتروني · ${e.mcq.length} سؤالًا</div></div></body></html>`);
+ w.document.close();w.focus();setTimeout(()=>w.print(),500);
+}
+
+let cvReady=false;
+function loadOpenCV(){
+ if(window.cv&&window.cv.Mat){cvReady=true;return Promise.resolve(true)}
+ return new Promise((resolve)=>{
+  if(document.getElementById('opencvScript')){let n=0,t=setInterval(()=>{if(window.cv&&window.cv.Mat){clearInterval(t);cvReady=true;resolve(true)}if(n++>60){clearInterval(t);resolve(false)}},250);return}
+  const s=document.createElement('script');s.id='opencvScript';s.src='https://docs.opencv.org/4.x/opencv.js';s.async=true;
+  s.onload=()=>{let n=0,t=setInterval(()=>{if(window.cv&&window.cv.Mat){clearInterval(t);cvReady=true;resolve(true)}if(n++>80){clearInterval(t);resolve(false)}},250)};
+  s.onerror=()=>resolve(false);document.head.appendChild(s);
+ });
+}
+function resetScan(){
+ $('scanCanvas').style.display='none';$('gradeOutput').innerHTML='';$('scanStatus').textContent='تمت إعادة ضبط القراءة. التقط صورة جديدة أو أعد اختيار الصورة.';
+ scannedAnswers={};
+}
+function orderCorners(points){
+ const sum=points.map(p=>p.x+p.y),diff=points.map(p=>p.y-p.x);
+ return [points[sum.indexOf(Math.min(...sum))],points[diff.indexOf(Math.min(...diff))],
+         points[sum.indexOf(Math.max(...sum))],points[diff.indexOf(Math.max(...diff))]];
+}
+async function scanOMR(){
+ const e=read('exams').find(x=>String(x.id)===$('gradeExam').value),file=$('answerPhoto').files[0];
+ if(!e)return alert('اختر الامتحان أولًا');if(!file)return alert('التقط صورة أو ارفع صورة ورقة الإجابة');
+ if(!e.mcq.length)return alert('لا توجد أسئلة اختيار من متعدد');
+ $('scanStatus').textContent='جارٍ تجهيز أداة تصحيح المنظور…';
+ const ready=await loadOpenCV();
+ if(!ready)return alert('تعذر تحميل أداة معالجة الصورة. تأكد من اتصال الإنترنت ثم أعد المحاولة.');
+ const img=new Image();
+ img.onload=()=>{
+  let src=null,gray=null,blur=null,edges=null,contours=null,hierarchy=null,approx=null,warped=null,M=null;
+  try{
+   const maxSide=1500,scale=Math.min(1,maxSide/Math.max(img.width,img.height));
+   const iw=Math.round(img.width*scale),ih=Math.round(img.height*scale);
+   const input=document.createElement('canvas');input.width=iw;input.height=ih;
+   input.getContext('2d').drawImage(img,0,0,iw,ih);
+   src=cv.imread(input);gray=new cv.Mat();blur=new cv.Mat();edges=new cv.Mat();
+   cv.cvtColor(src,gray,cv.COLOR_RGBA2GRAY);cv.GaussianBlur(gray,blur,new cv.Size(5,5),0);
+   cv.Canny(blur,edges,45,140);contours=new cv.MatVector();hierarchy=new cv.Mat();
+   cv.findContours(edges,contours,hierarchy,cv.RETR_EXTERNAL,cv.CHAIN_APPROX_SIMPLE);
+   let best=null,bestArea=0;
+   for(let i=0;i<contours.size();i++){
+    const cnt=contours.get(i),per=cv.arcLength(cnt,true),a=cv.contourArea(cnt),ap=new cv.Mat();
+    cv.approxPolyDP(cnt,ap,.025*per,true);
+    if(ap.rows===4&&a>bestArea&&a>(iw*ih*.12)){
+      const pts=[];for(let k=0;k<4;k++)pts.push({x:ap.intAt(k,0),y:ap.intAt(k,1)});
+      best=orderCorners(pts);bestArea=a;
+    }ap.delete();cnt.delete();
+   }
+   if(!best)throw new Error('لم يتم التعرف على حدود الورقة. أعد التصوير بحيث تظهر العلامات السوداء الأربع والورقة كاملة.');
+   const target=[{x:0,y:0},{x:1000,y:0},{x:1000,y:1414},{x:0,y:1414}];
+   const srcPts=cv.matFromArray(4,1,cv.CV_32FC2,best.flatMap(p=>[p.x,p.y]));
+   const dstPts=cv.matFromArray(4,1,cv.CV_32FC2,target.flatMap(p=>[p.x,p.y]));
+   M=cv.getPerspectiveTransform(srcPts,dstPts);warped=new cv.Mat();
+   cv.warpPerspective(src,warped,M,new cv.Size(1000,1414),cv.INTER_LINEAR,cv.BORDER_CONSTANT,new cv.Scalar(255,255,255,255));
+   const out=$('scanCanvas');out.width=1000;out.height=1414;cv.imshow(out,warped);out.style.display='block';
+   const data=warped.data,answers=[],uncertain=[];
+   // The printed template uses exact normalized bubble centers after perspective normalization.
+   const bubbleX=[565,460,355,250], yStart=298, rowGap=34;
+   function darkness(cx,cy){
+    let dark=0,total=0;for(let yy=-6;yy<=6;yy++)for(let xx=-6;xx<=6;xx++){
+     if(xx*xx+yy*yy>36)continue;const idx=((cy+yy)*warped.cols+(cx+xx))*4;
+     const lum=.299*data[idx]+.587*data[idx+1]+.114*data[idx+2];if(lum<115)dark++;total++;
+    }return dark/total;
+   }
+   for(let i=0;i<e.mcq.length;i++){
+    const vals=bubbleX.map(x=>darkness(x,yStart+i*rowGap));
+    const ranked=vals.map((v,j)=>({v,j})).sort((a,b)=>b.v-a.v);
+    if(ranked[0].v<.18||(ranked[0].v-ranked[1].v)<.055){answers.push(null);uncertain.push(i+1)}
+    else answers.push(ranked[0].j);
+   }
+   scannedAnswers=Object.fromEntries(answers.map((a,i)=>[i,a]));
+   answers.forEach((a,i)=>{document.querySelectorAll(`input[name="ans${i}"]`).forEach(el=>el.checked=(a!==null&&+el.value===a))});
+   $('scanStatus').textContent=`اكتمل تسوية الورقة وقراءة ${e.mcq.length} سؤالًا.`;
+   $('gradeOutput').innerHTML=`<div class="notice ${uncertain.length?'warn':''}">تم اكتشاف إطار الورقة وتصحيح المنظور. قرئت ${e.mcq.length-uncertain.length} إجابة، وتحتاج ${uncertain.length} إجابة إلى مراجعة. ${uncertain.length?'أرقام الأسئلة: '+uncertain.join('، '):'راجع الاختيارات على الصورة قبل اعتماد الدرجة.'}</div>`;
+   srcPts.delete();dstPts.delete();
+  }catch(err){alert(err.message||'حدث خطأ أثناء معالجة الصورة');$('scanStatus').textContent='لم تكتمل القراءة؛ أعد التصوير مع ظهور الورقة كاملة.'}
+  finally{[src,gray,blur,edges,contours,hierarchy,approx,warped,M].forEach(x=>{if(x&&x.delete)x.delete()});URL.revokeObjectURL(img.src)}
+ };
+ img.onerror=()=>alert('تعذر قراءة الصورة');img.src=URL.createObjectURL(file);
+}
+
+function gradeAndSave(){let e=read('exams').find(x=>String(x.id)===$('gradeExam').value),s=read('students').find(x=>String(x.id)===$('gradeStudent').value);if(!e||!s)return alert('اختر الامتحان والطالب');let mcqScore=0,unanswered=0;e.mcq.forEach((q,i)=>{let v=document.querySelector(`input[name="ans${i}"]:checked`);if(!v)unanswered++;else if(+v.value===q.answer)mcqScore+=q.mark});let essayScore=0;e.essay.forEach((q,i)=>{let v=Math.max(0,Math.min(q.mark,+($('essayScore'+i)?.value||0)));essayScore+=v});let total=totalMarks(e),score=mcqScore+essayScore;let r={id:Date.now(),date:new Date().toLocaleDateString('ar-EG'),studentId:s.id,studentName:s.name,phone:s.phone,examId:e.id,examName:e.name,mcqScore,essayScore,score,total,unanswered};let a=read('results');a.push(r);write('results',a);$('gradeOutput').innerHTML=`<div class="resultbox"><div>تم حفظ النتيجة — ${esc(s.name)}</div><strong>${score} / ${total}</strong><div>${total?Math.round(score/total*100):0}% · الاختيار من متعدد: ${mcqScore} · المقالي: ${essayScore}</div><div class="muted">أسئلة اختيار من متعدد غير مجابة: ${unanswered}</div><button class="btn" style="margin-top:12px" onclick="shareResult(${r.id})">مشاركة النتيجة عبر واتساب</button></div>`;renderLists()}
+function shareResult(id){let r=read('results').find(x=>x.id===id);if(!r)return;let msg=`نتيجة الطالب: ${r.studentName}%0Aالامتحان: ${r.examName}%0Aالدرجة: ${r.score} من ${r.total}%0Aالنسبة: ${r.total?Math.round(r.score/r.total*100):0}%25%0Aمع تحيات ${$('teacherName').value||'NASSER MATH'}`;let phone=(localStorage.getItem('nm_phone')||'').replace(/\D/g,'');if(!phone){alert('أدخل رقم واتساب المدرس من صفحة الإعدادات أولًا');show('settings');return}let url='https://wa.me/'+phone+'?text='+msg;window.open(url,'_blank')}
+$('answerPhoto').addEventListener('change',e=>{let f=e.target.files[0];if(!f)return;$('photoPreview').src=URL.createObjectURL(f);$('photoPreview').style.display='block'});
+function printExam(){let e={name:$('examName').value,mcq:draftMCQ,essay:draftEssay};if(!e.name||(!e.mcq.length&&!e.essay.length))return alert('أدخل عنوان الامتحان وأضف أسئلة أولًا');let w=window.open('','_blank');w.document.write(`<html dir="rtl"><meta charset="utf-8"><title>${esc(e.name)}</title><style>body{font-family:Tahoma;padding:30px;line-height:2}h2{text-align:center}li{margin:15px 0}</style><h2>NASSER MATH — ${esc(e.name)}</h2><ol>${e.mcq.map(q=>`<li>${esc(q.text)}<br>${q.opts.map((o,i)=>'('+('أبجد'[i])+') '+esc(o)).join('　　')}</li>`).join('')}${e.essay.map(q=>`<li>${esc(q.text)} (${q.mark} درجات)</li>`).join('')}</ol></html>`);w.document.close();w.print()}
+function exportResults(){let a=read('results');if(!a.length)return alert('لا توجد نتائج للتصدير');let csv='التاريخ,الطالب,الامتحان,الدرجة,النهاية العظمى\\n'+a.map(r=>[r.date,r.studentName,r.examName,r.score,r.total].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\\n');let blob=new Blob(['\\ufeff'+csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),ael=document.createElement('a');ael.href=url;ael.download='NASSER-MATH-results.csv';ael.click();URL.revokeObjectURL(url)}
+function saveSettings(){localStorage.setItem('nm_teacher',$('teacherName').value);localStorage.setItem('nm_phone',$('teacherPhone').value);localStorage.setItem('nm_center',$('centerName').value);$('teacherLabel').textContent=$('teacherName').value;alert('تم حفظ الإعدادات')}
+function refresh(){renderLists();updateSelects();if($('gradeExam').value)renderGradeForm();$('teacherName').value=localStorage.getItem('nm_teacher')||'مستر ناصر';$('teacherPhone').value=localStorage.getItem('nm_phone')||'';$('centerName').value=localStorage.getItem('nm_center')||'';$('teacherLabel').textContent=$('teacherName').value}
+refresh();
+if('serviceWorker' in navigator && location.protocol!=='file:'){
+ window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
+</script></body></html>
