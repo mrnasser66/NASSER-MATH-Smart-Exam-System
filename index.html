@@ -154,7 +154,7 @@ function printOMRSheet(){
  <div class="head"><h2>NASSER MATH</h2><b>${esc(e.name)} — ورقة إجابة</b></div>
  <div class="meta"><span>اسم الطالب: <i class="line"></i></span><span>كود الطالب: <i class="line"></i></span></div>
  <div class="hint">ظلّل دائرة واحدة فقط لكل سؤال. استخدم قلمًا أزرق أو أسود، وصوّر الورقة كاملة من أعلى دون قص العلامات السوداء الأربع.</div>
- ${rows}<div class="foot">NASSER MATH · ورقة إجابة للتصحيح الإلكتروني · ${e.mcq.length} سؤالًا</div></div><script src="./ai-generator.js"></script>\n</body></html>`);
+ ${rows}<div class="foot">NASSER MATH · ورقة إجابة للتصحيح الإلكتروني · ${e.mcq.length} سؤالًا</div></div></body></html>`);
  w.document.close();w.focus();setTimeout(()=>w.print(),500);
 }
 
@@ -249,4 +249,4 @@ refresh();
 if('serviceWorker' in navigator && location.protocol!=='file:'){
  window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 }
-</script></body></html>
+</script><script src="./ai-generator.js"></script></body></html>
