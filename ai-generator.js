@@ -112,10 +112,11 @@ async function generateAIExam() {
       const saved = JSON.parse(localStorage.getItem("nm_materials") || "[]").find(x => String(x.id) === materialSelect.value);
       if (saved && !document.getElementById("examGrade").value) document.getElementById("examGrade").value = saved.grade || "";
     }
-    preview.innerHTML = '<div class="resultbox"><h3>' + (window.nmEscape ? nmEscape(title) : title.replace(/[&<>"]/g, "")) + '</h3><p>اختيار من متعدد: ' + generatedMCQ.length + ' · مقالي: ' + generatedEssay.length + '</p>' +
+    const safe = value => typeof esc === "function" ? esc(value) : String(value ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+    preview.innerHTML = '<div class="resultbox"><h3>' + safe(title) + '</h3><p>اختيار من متعدد: ' + generatedMCQ.length + ' · مقالي: ' + generatedEssay.length + '</p>' +
       '<h4>معاينة الأسئلة والإجابات</h4>' +
-      generatedMCQ.map((q,i) => '<div class="ai-generated-question"><b>'+(i+1)+'. '+q.text+'</b><div>'+q.opts.map((o,j)=>'<div>'+("أبجد"[j])+') '+o+'</div>').join('')+'</div><div class="ai-answer">الإجابة الصحيحة: '+("أبجد"[q.answer])+(q.explanation?' — '+q.explanation:'')+'</div></div>').join('') +
-      generatedEssay.map((q,i) => '<div class="ai-generated-question"><b>مقالي '+(i+1)+'. '+q.text+'</b><div class="ai-answer">نموذج الإجابة: '+q.key+'</div></div>').join('') +
+      generatedMCQ.map((q,i) => '<div class="ai-generated-question"><b>'+(i+1)+'. '+safe(q.text)+'</b><div>'+q.opts.map((o,j)=>'<div>'+("أبجد"[j])+') '+safe(o)+'</div>').join('')+'</div><div class="ai-answer">الإجابة الصحيحة: '+("أبجد"[q.answer])+(q.explanation?' — '+safe(q.explanation):'')+'</div></div>').join('') +
+      generatedEssay.map((q,i) => '<div class="ai-generated-question"><b>مقالي '+(i+1)+'. '+safe(q.text)+'</b><div class="ai-answer">نموذج الإجابة: '+safe(q.key)+'</div></div>').join('') +
       '<div class="ai-preview-actions"><button class="btn" type="button" onclick="saveExam()">حفظ الامتحان المولّد</button><button class="btn secondary" type="button" onclick="printExam()">طباعة المسودة</button></div></div>';
     preview.scrollIntoView({behavior:"smooth",block:"nearest"});
   } catch (err) {
